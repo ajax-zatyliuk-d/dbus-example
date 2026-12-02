@@ -1,0 +1,8 @@
+<node>
+  <interface name="com.example.TaskManager">
+    <method name="AddTask">
+      <arg name="title" type="s" direction="in"/>
+      <arg name="id" type="u" direction="out"/>
+    </method>
+  </interface>
+</node>

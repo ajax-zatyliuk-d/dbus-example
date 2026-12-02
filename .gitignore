@@ -1,0 +1,27 @@
+# Build output
+/service
+/client
+*.o
+*.a
+*.so
+/build/
+
+# Local editor and language-server data
+/compile_commands.json
+/.cache/
+*.swp
+*.swo
+*~
+
+# Python tooling
+__pycache__/
+*.py[cod]
+/.venv/
+
+# Local agent and account data
+/.agents/
+/.codex/
+/.aws/
+
+# OS metadata
+.DS_Store

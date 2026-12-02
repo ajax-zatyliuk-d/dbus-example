@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test (${{ matrix.compiler }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang-18]
+    env:
+      CC: ${{ matrix.compiler }}
+      CFLAGS: -std=c11 -Wall -Wextra -Werror -g
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libglib2.0-dev libglib2.0-dev-bin \
+            libglib2.0-bin dbus clang-18 clang-format-18 python3
+
+      - name: Check formatting
+        run: make format-check
+
+      - name: Build with warnings as errors
+        run: make --jobs=2
+
+      - name: Check code generation and D-Bus communication
+        run: make test
