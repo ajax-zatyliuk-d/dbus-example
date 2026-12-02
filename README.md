@@ -1,4 +1,4 @@
-# D-Bus Task Manager на C
+# D-Bus example на C
 
 Навчальний приклад IPC через GLib/GIO: окремі клієнт і сервіс на **session bus** користувача, типізовані proxy та skeleton, згенеровані з XML.
 
